@@ -84,8 +84,8 @@
         <img class="photo" src="./assets/photo_Bo.png" alt="Bo Deloison" />
         <p id="about" class="about"></p>
         <div class="cta-row">
-          <a id="btn-contact" class="btn" href="mailto:bodeloison8@gmail.com"></a>
-          <a id="btn-linkedin" class="btn secondary" href="https://www.linkedin.com/in/bodeloison" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a id="btn-contact" class="btn" href="mailto:bodeloison8@gmail.com" rel="noreferrer noopener"></a>
+          <a id="btn-linkedin" class="btn secondary" href="https://www.linkedin.com/in/bodeloison" target="_blank" rel="noreferrer noopener">LinkedIn</a>
           <a id="btn-exp" class="btn secondary" href="#stages"></a>
         </div>
       </div>
@@ -193,19 +193,9 @@
     <section>
       <h2 id="contact-title" class="section-title"></h2>
       <div class="card">
-        <p><strong>Email :</strong> <a href="mailto:bodeloison8@gmail.com">bodeloison8@gmail.com</a> · <strong>LinkedIn :</strong> <a href="https://www.linkedin.com/in/bodeloison" target="_blank" rel="noreferrer">/in/bodeloison</a></p>
+        <p><strong>Email :</strong> <a href="mailto:bodeloison8@gmail.com">bodeloison8@gmail.com</a> · <strong>LinkedIn :</strong> <a href="https://www.linkedin.com/in/bodeloison" target="_blank" rel="noreferrer noopener">/in/bodeloison</a></p>
       </div>
     </section>
-
-<script>
-  function toggleAbout() {
-    const section = document.getElementById("aboutSection");
-    section.style.display = section.style.display === "none" ? "block" : "none";
-  }
-</script>
-
-
-
 
     <footer>
       © <span id="yr"></span> - Bo Deloison
@@ -239,11 +229,11 @@
         bcn_title: 'Barcelone — Junior Data & SEO Project Manager',
         bcn_desc: `Stage de fin d’études (Juin – Déc 2025) chez Papernest, scale-up de la French Tech. Analyse de KPIs, automatisation de reportings et visualisation de données pour l’équipe Growth France, en collaboration avec les équipes Espagne et Italie.`,
         bcn_bullets: [
-          'Création de dashboards stratégiques (Chart.js, HTML, Looker Studio, Apps Script)',
-          'Automatisations via Python/SQL/JavaScript pour extraction, mises à jour et alertes',
-          'Suivi SEO : audit technique, reporting GSC, coordination Tech & Contenu',
-          'Bases de données : MySQL, BigQuery',
-          'Travail quotidien avec des équipes produit, marketing et contenu internationales'
+          'Data Visualisation : Tableau, Google Data Studio / Looker Studio, Power BI.',
+          'Analyse & Reporting : KPIs marketing, dashboards stratégiques (Excel, GA4, Coefficient).',
+          'Base de données : manipulation et requêtes SQL avancées (BigQuery, MySQL).',
+          'Automatisation : Python, JavaScript (extraction, reporting, data refresh).',
+          'Gestion de projet Data : coordination métiers, maintenance & évolution de dashboards.'
         ],
         bali_title: 'Bali — Data & Marketing Digital',
         bali_desc: `Stage (Juin – Août 2024) au sein de l’agence 8 IN ASIA. Missions polyvalentes en marketing digital, gestion de contenu et accompagnement client.`,
@@ -350,11 +340,11 @@
         bcn_title: 'Barcelona — Junior Data & SEO Project Manager',
         bcn_desc: `Final-year internship (Jun–Dec 2025) at Papernest (French Tech scale-up). KPI analysis, automated reporting and data visualization for the Growth team, in close collaboration with Spain and Italy.`,
         bcn_bullets: [
-          'Executive dashboards (Chart.js, HTML, Looker Studio, Apps Script)',
-          'Automations with Python/SQL/JavaScript (extraction, refresh, alerting)',
-          'SEO monitoring: technical audits, GSC reporting, Tech & Content coordination',
-          'Databases: MySQL, BigQuery',
-          'Daily collaboration with product, marketing and content teams'
+          'Data Visualization: Tableau, Google Data Studio / Looker Studio, Power BI.',
+          'Analytics & Reporting: marketing KPIs, executive dashboards (Excel, GA4, Coefficient).',
+          'Databases: advanced SQL manipulation and queries (BigQuery, MySQL).',
+          'Automation: Python, JavaScript (extraction, reporting, data refresh).',
+          'Data Project Management: cross-functional coordination, dashboard maintenance & evolution.'
         ],
         bali_title: 'Bali — Data & Digital Marketing',
         bali_desc: `Internship (Jun–Aug 2024) at 8 IN ASIA agency. Hands-on digital marketing, content management and client support.`,
@@ -527,5 +517,3 @@
   </script>
 </body>
 </html>
-
-
