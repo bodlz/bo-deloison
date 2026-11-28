@@ -1,519 +1,478 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Bo Deloison — CV (FR/EN)</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="preload" as="style" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" onload="this.onload=null;this.rel='stylesheet'">
-  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <style>
-    :root{ --bg:#ffffff; --text:#111113; --muted:#555a61; --line:#e7e8ea; --card:#f7f8fa; --chip:#eeeeee; --shadow:0 8px 24px rgba(17,17,19,.06); }
-    *{box-sizing:border-box}
-    html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial}
-    a{color:var(--text);text-underline-offset:2px}
-    .wrap{max-width:1120px;margin:0 auto;padding:28px}
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bo Deloison — Data & AI Project Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fbfbfa; --surface:#ffffff; --ink:#111112; --muted:#6b6d72; --soft:#9a9ca1;
+    --line:#ececea; --tint:#f3f3f1; --accent:#1f3a5f;
+    --radius:22px; --shadow:0 1px 2px rgba(17,17,18,.04),0 12px 32px rgba(17,17,18,.05);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+  .serif{font-family:inherit;font-weight:600;letter-spacing:-.025em}
+  .job .meta .chip{font-family:Inter,sans-serif}
+  .mono,.eyebrow,.side .k,.proj .k,.job .meta,.badge span,.quote .who,footer,.lang{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
 
-    /* Topbar with iOS-like language switch */
-    .topbar{display:flex;justify-content:flex-end;align-items:center;margin-bottom:6px}
-    .lang-toggle{display:flex;align-items:center;gap:10px}
-    .lang-label{font-size:12px;color:var(--muted);font-weight:700}
-    .switch{position:relative;display:inline-block;width:56px;height:32px}
-    .switch input{opacity:0;width:0;height:0}
-    .slider{position:absolute;inset:0;cursor:pointer;background:#e9eaec;border:1px solid #cfd1d4;border-radius:999px;transition:.25s}
-    .slider:before{content:"";position:absolute;height:26px;width:26px;left:3px;top:2px;background:#fff;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.12);transition:.25s}
-    .switch input:checked + .slider{background:#111}
-    .switch input:checked + .slider:before{transform:translateX(24px)}
+  /* Header */
+  .top{position:sticky;top:0;z-index:10;background:rgba(251,251,250,.82);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+  .top.scrolled{border-bottom-color:var(--line)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-weight:600;letter-spacing:-.01em}
+  .nav{display:flex;gap:28px;font-size:14px;color:var(--muted)}
+  .nav a:hover{color:var(--ink)}
+  @media (max-width:820px){.nav{display:none}}
 
-    header{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:18px}
-    .name{font-size:30px;font-weight:800;text-align:center}
-    .subtitle{color:var(--muted);text-align:center}
+  /* iOS switch */
+  .lang{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600;color:var(--soft)}
+  .lang span.on{color:var(--ink)}
+  .job.featured{border-color:#d9d9d6}
+  .switch{position:relative;width:51px;height:31px;flex:none}
+  .switch input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer;z-index:2}
+  .track{position:absolute;inset:0;border-radius:999px;background:#e4e4e2;transition:background .25s}
+  .knob{position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.15),0 1px 1px rgba(0,0,0,.08);transition:transform .25s cubic-bezier(.3,.7,.4,1)}
+  .switch input:checked ~ .track{background:var(--ink)}
+  .switch input:checked ~ .knob{transform:translateX(20px)}
+  .switch input:focus-visible ~ .track{outline:2px solid var(--accent);outline-offset:2px}
 
-    .hero{display:grid;place-items:center;margin:12px 0 28px}
-    .avatar-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow);width:min(680px,100%);text-align:center}
-    .photo{width:220px;height:220px;border-radius:50%;object-fit:cover;border:3px solid var(--text);box-shadow:var(--shadow);margin:0 auto 14px}
-    .about{color:var(--muted);max-width:560px;margin:0 auto}
-    .cta-row{display:flex;justify-content:center;gap:10px;margin-top:16px;flex-wrap:wrap}
-    .btn{background:var(--text);color:#fff;padding:10px 14px;border-radius:12px;font-weight:700;border:1px solid var(--text);text-decoration:none}
-    .btn.secondary{background:#fff;color:var(--text)}
+  /* Hero */
+  .hero{display:grid;grid-template-columns:1.25fr .9fr;gap:64px;align-items:center;padding:88px 0 72px}
+  .eyebrow{font-size:12px;font-weight:500;color:var(--muted);letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+  .dot{width:7px;height:7px;border-radius:50%;background:#2fb36d;box-shadow:0 0 0 4px rgba(47,179,109,.14)}
+  h1{font-size:clamp(36px,4.6vw,54px);line-height:1.08;margin:18px 0 22px;font-weight:600;letter-spacing:-.035em}
+  h1 em{font-style:normal;color:var(--soft)}
+  .lead{font-size:17px;color:var(--muted);max-width:520px;margin:0}
+  .pills{display:flex;gap:8px;margin:26px 0 30px;flex-wrap:wrap}
+  .pill{font-size:13px;font-weight:500;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+  .pill b{font-weight:600;margin-right:4px}
+  .cta{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:12px 20px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:#fff;transition:transform .15s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .portrait{position:relative}
+  .portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:28px;box-shadow:var(--shadow);display:block}
+  .badge{position:absolute;left:-22px;bottom:28px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 16px;box-shadow:var(--shadow);font-size:13px;line-height:1.35}
+  .badge strong{display:block;font-size:14px;font-family:Inter,sans-serif}
+  .badge span{color:var(--muted)}
+  @media (max-width:820px){.hero{grid-template-columns:1fr;gap:40px;padding:48px 0}.portrait{max-width:360px}.badge{left:12px}}
 
-    section{margin:28px 0}
-    .section-title{font-size:18px;font-weight:800;margin:0 0 12px}
-    .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+  /* Figures */
+  .figures{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .fig{padding:28px 8px 26px 0}
+  .fig + .fig{padding-left:24px;border-left:1px solid var(--line)}
+  .fig .n{font-size:40px;line-height:1}
+  .fig .l{font-size:13px;color:var(--muted);margin-top:8px;max-width:200px}
+  @media (max-width:820px){.figures{grid-template-columns:1fr 1fr}.fig:nth-child(3){border-left:0;padding-left:0}.fig:nth-child(n+3){border-top:1px solid var(--line)}}
 
-    /* Stages */
-    .stage-stack{display:flex;flex-direction:column;gap:18px}
-    .stage-card{display:grid;grid-template-columns:1fr 240px;gap:14px}
-    .stage-card h3{margin:4px 0;font-size:16px}
-    .stage-card p{margin:6px 0 0;color:var(--muted)}
-    .logo{height:50px}
-    .mini-map{height:200px;border-radius:12px;border:1px solid var(--line);overflow:hidden}
-    @media (max-width:920px){.stage-card{grid-template-columns:1fr}.mini-map{height:180px}}
+  /* Sections */
+  section{padding:96px 0 0}
+  .s-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:36px}
+  .s-head h2{font-size:clamp(26px,2.8vw,34px);line-height:1.15;margin:0}
+  .s-head p{color:var(--muted);margin:0;max-width:420px;font-size:15px}
+  @media (max-width:820px){.s-head{flex-direction:column;gap:10px}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
 
-    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-    @media (max-width:920px){.grid-2{grid-template-columns:1fr}}
+  /* Two sides */
+  .sides{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .side{padding:34px}
+  .side .k{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+  .side h3{font-size:22px;margin:10px 0 12px}
+  .side p{color:var(--muted);margin:0 0 20px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font-size:12.5px;padding:5px 11px;border-radius:999px;background:var(--tint);color:#3b3d42}
+  @media (max-width:820px){.sides{grid-template-columns:1fr}}
 
-    .list{margin:0;padding-left:18px;color:var(--muted)}
-    .chips{display:flex;flex-wrap:wrap;gap:8px}
-    .chip{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:13px}
+  /* Experiences */
+  .xp{display:flex;flex-direction:column;gap:18px}
+  .job{padding:36px;display:grid;grid-template-columns:220px 1fr;gap:36px}
+  .job .meta{font-size:12.5px;color:var(--muted)}
+  .job .co{font-family:Inter,sans-serif;font-size:22px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);margin-bottom:14px;min-height:44px;display:flex;align-items:center}
+  .job .co img{height:44px;width:auto}
+  .job .meta div{margin-bottom:4px}
+  .job .meta .chip{display:inline-block;margin-top:14px;font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
+  .job h3{font-size:20px;font-weight:600;margin:0 0 14px;letter-spacing:-.01em}
+  .job ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+  .job li{position:relative;padding-left:20px;color:#3b3d42;font-size:15px}
+  .job li:before{content:"";position:absolute;left:0;top:11px;width:8px;height:1.5px;background:var(--soft)}
+  .job li b{color:var(--ink);font-weight:600}
+  .quote{margin-top:26px;padding:4px 0 4px 20px;border-left:2px solid var(--ink);display:flex;flex-direction:column;gap:12px}
+  .quote q{font-size:15.5px;line-height:1.55;color:#2b2d31;quotes:"“" "”"}
+  .quote .who{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+  .quote .who strong{color:var(--ink);font-weight:600}
+  .link{font-size:13px;font-weight:600;color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:1px}
+  .job.small{padding:26px 36px}
+  .job.small h3{margin-bottom:6px}
+  .job.small p{margin:0;color:var(--muted);font-size:15px}
+  @media (max-width:820px){.job{grid-template-columns:1fr;gap:16px;padding:26px}}
 
-    footer{margin:36px 0 8px;color:var(--muted);text-align:center;font-size:13px}
-  </style>
+  /* Projects */
+  .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .proj{padding:28px;display:flex;flex-direction:column}
+  .proj .k{font-size:12px;color:var(--soft);font-weight:500}
+  .proj h3{font-size:18px;line-height:1.3;margin:10px 0 12px}
+  .proj p{font-size:14.5px;color:var(--muted);margin:0 0 20px;flex:1}
+  .proj .status{font-size:12px;font-weight:600;color:#2a7a4f}
+  @media (max-width:920px){.projects{grid-template-columns:1fr}}
+
+  /* Skills */
+  .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .sk{padding:24px}
+  .sk h4{margin:0 0 14px;font-size:14px;font-weight:600}
+  @media (max-width:920px){.skills{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.skills{grid-template-columns:1fr}}
+
+  /* Education */
+  .edu{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .school{padding:26px;display:flex;gap:20px;align-items:center}
+  .school img{width:64px;height:64px;object-fit:contain;flex:none}
+  .school h4{margin:0;font-size:16px;font-weight:600}
+  .school p{margin:2px 0 0;color:var(--muted);font-size:14px}
+  .more{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+  .more .card{padding:24px}
+  .more h4{margin:0 0 12px;font-size:14px;font-weight:600}
+  @media (max-width:820px){.edu,.more{grid-template-columns:1fr}}
+
+  /* Contact */
+  .contact{margin:96px 0 0;padding:64px 48px;text-align:center;background:var(--ink);color:#fff;border-radius:28px}
+  .contact h2{font-size:clamp(28px,3.2vw,40px);line-height:1.08;margin:0 0 14px}
+  .contact p{color:#b9bbc0;margin:0 auto 30px;max-width:480px}
+  .contact .btn{background:#fff;color:var(--ink);border-color:#fff}
+  .contact .btn.ghost{background:transparent;color:#fff;border-color:#3a3b3f}
+  .contact .cta{justify-content:center}
+  footer{padding:36px 0 48px;text-align:center;color:var(--soft);font-size:13px}
+
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
+
+<header class="top" id="top">
   <div class="wrap">
-    <!-- Language switch -->
-    <div class="topbar">
-      <div class="lang-toggle" aria-label="Language switch" role="group">
-        <span class="lang-label">FR</span>
-        <label class="switch" title="FR / EN">
-          <input id="langSwitch" type="checkbox" aria-label="language" />
-          <span class="slider"></span>
-        </label>
-        <span class="lang-label">EN</span>
+    <a class="brand" href="#">Bo Deloison</a>
+    <nav class="nav">
+      <a href="#profil" data-i18n="nav_profile"></a>
+      <a href="#experiences" data-i18n="nav_xp"></a>
+      <a href="#projets" data-i18n="nav_projects"></a>
+      <a href="#contact" data-i18n="nav_contact"></a>
+    </nav>
+    <div class="lang">
+      <span id="l-fr">FR</span>
+      <label class="switch" title="Français / English">
+        <input type="checkbox" id="langSwitch" aria-label="Switch language: French / English">
+        <span class="track"></span><span class="knob"></span>
+      </label>
+      <span id="l-en">EN</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div>
+      <div class="eyebrow"><span class="dot"></span><span data-i18n="eyebrow"></span></div>
+      <h1 class="serif" data-i18n="h1"></h1>
+      <p class="lead" data-i18n="lead"></p>
+      <div class="pills">
+        <span class="pill" data-i18n="pill_data"></span>
+        <span class="pill" data-i18n="pill_pm"></span>
+      </div>
+      <div class="cta">
+        <a class="btn" href="mailto:bodeloison8@gmail.com" data-i18n="btn_contact"></a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/bodeloison" target="_blank" rel="noopener">LinkedIn ↗</a>
       </div>
     </div>
-
-    <header>
-      <div class="name">Bo Deloison</div>
-      <div id="subtitle" class="subtitle"></div>
-    </header>
-
-    <section class="hero">
-      <div class="avatar-card">
-        <img class="photo" src="./assets/photo_Bo.png" alt="Bo Deloison" />
-        <p id="about" class="about"></p>
-        <div class="cta-row">
-          <a id="btn-contact" class="btn" href="mailto:bodeloison8@gmail.com" rel="noreferrer noopener"></a>
-          <a id="btn-linkedin" class="btn secondary" href="https://www.linkedin.com/in/bodeloison" target="_blank" rel="noreferrer noopener">LinkedIn</a>
-          <a id="btn-exp" class="btn secondary" href="#stages"></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- STAGES -->
-    <section id="stages">
-      <h2 id="stages-title" class="section-title"></h2>
-      <div class="stage-stack">
-        <div class="card stage-card">
-          <div>
-            <img class="logo" src="./assets/Papernest.png" alt="Papernest"/>
-            <h3 id="bcn-title"></h3>
-            <p id="bcn-desc"></p>
-            <ul id="bcn-bullets" class="list"></ul>
-          </div>
-          <div id="map-bcn" class="mini-map"></div>
-        </div>
-
-        <div class="card stage-card">
-          <div>
-            <img class="logo" src="./assets/8inAsia.png" alt="8 IN ASIA"/>
-            <h3 id="bali-title"></h3>
-            <p id="bali-desc"></p>
-            <ul id="bali-bullets" class="list"></ul>
-            <p id="bali-note" style="margin-top: 8px; color: var(--muted)"></p>
-          </div>
-          <div id="map-bali" class="mini-map"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- COMPÉTENCES -->
-    <section>
-      <h2 id="skills-title" class="section-title"></h2>
-      <div class="grid-2">
-        <div class="card">
-          <h3 id="tech-heading"></h3>
-          <ul id="tech-list" class="list"></ul>
-        </div>
-        <div class="card">
-          <h3 id="mkt-heading"></h3>
-          <ul id="mkt-list" class="list"></ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROJETS D'ÉCOLE -->
-    <section>
-      <h2 id="projects-title" class="section-title"></h2>
-      <div class="grid-2">
-        <div class="card">
-          <h3 id="proj1-title"></h3>
-          <p id="proj1-sub" style="margin:6px 0;color:var(--muted)"></p>
-          <ul id="proj1-list" class="list"></ul>
-        </div>
-        <div class="card">
-          <h3 id="proj2-title"></h3>
-          <p id="proj2-sub" style="margin:6px 0;color:var(--muted)"></p>
-          <ul id="proj2-list" class="list"></ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- FORMATION -->
-    <section>
-      <h2 id="edu-title" class="section-title"></h2>
-      <div class="grid-2">
-        <div class="card stage-card" style="grid-template-columns:1fr 120px">
-          <div>
-            <img class="logo" src="./assets/ESME_Sudria.png" alt="ESME"/>
-            <h3 id="esme-title"></h3>
-            <p id="esme-desc"></p>
-            <div id="esme-chips" class="chips"></div>
-          </div>
-        </div>
-        <div class="card stage-card" style="grid-template-columns:1fr 120px">
-          <div>
-            <img class="logo" src="./assets/IST_Lisbon.png" alt="IST Lisbon"/>
-            <h3 id="ist-title"></h3>
-            <p id="ist-desc"></p>
-            <div id="ist-chips" class="chips"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- LANGUES -->
-    <section>
-      <h2 id="languages-title" class="section-title"></h2>
-      <div class="card">
-        <div id="lang-chips" class="chips"></div>
-      </div>
-    </section>
-
-    <!-- JOBS -->
-    <section>
-      <h2 id="jobs-title" class="section-title"></h2>
-      <div class="card">
-        <ul id="jobs-list" class="list" style="padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 14px;"></ul>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section>
-      <h2 id="contact-title" class="section-title"></h2>
-      <div class="card">
-        <p><strong>Email :</strong> <a href="mailto:bodeloison8@gmail.com">bodeloison8@gmail.com</a> · <strong>LinkedIn :</strong> <a href="https://www.linkedin.com/in/bodeloison" target="_blank" rel="noreferrer noopener">/in/bodeloison</a></p>
-      </div>
-    </section>
-
-    <footer>
-      © <span id="yr"></span> - Bo Deloison
-    </footer>
+    <div class="portrait">
+      <img src="./assets/photo_Bo.png" alt="Bo Deloison">
+      <div class="badge"><strong>Data & AI Project Engineer</strong><span data-i18n="badge"></span></div>
+    </div>
   </div>
 
-  <script>
-    document.getElementById('yr').textContent = new Date().getFullYear();
 
-    // Small maps
-    function smallMap(id, coords){
-      if(typeof L==='undefined'){return;}
-      const m = L.map(id,{zoomControl:false,dragging:false,scrollWheelZoom:false}).setView(coords,5);
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap'}).addTo(m);
-      L.marker(coords).addTo(m);
-    }
-    window.addEventListener('load',()=>{
-      smallMap('map-bcn',[41.3874,2.1686]);
-      smallMap('map-bali',[-8.409518,115.188919]);
-    });
+  <!-- PROFIL : DEUX FACETTES -->
+  <section id="profil">
+    <div class="s-head reveal">
+      <h2 class="serif" data-i18n="sides_title"></h2>
+      <p data-i18n="sides_sub"></p>
+    </div>
+    <div class="sides">
+      <div class="card side reveal">
+        <div class="k">01</div>
+        <h3 class="serif" data-i18n="side1_t"></h3>
+        <p data-i18n="side1_p"></p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">SQL · BigQuery</span><span class="tag">RAG · LLMs</span><span class="tag">FAISS</span><span class="tag">Machine Learning</span><span class="tag">Power BI</span></div>
+      </div>
+      <div class="card side reveal">
+        <div class="k">02</div>
+        <h3 class="serif" data-i18n="side2_t"></h3>
+        <p data-i18n="side2_p"></p>
+        <div class="tags"><span class="tag">User stories</span><span class="tag">UAT</span><span class="tag">Agile / Scrum</span><span class="tag">Azure DevOps</span><span class="tag">Jira · Confluence</span><span class="tag" data-i18n="tag_stake"></span></div>
+      </div>
+    </div>
+  </section>
 
-    // ========= Content (FR / EN) =========
-    const I18N = {
-      fr: {
-        subtitle: 'Ingénieure Big Data & Marketing Digital — Analyse, visualisation, automatisation.',
-        about: `Mon école d’ingénieurs m’a transmis bien plus que des <strong>compétences techniques</strong>, elle m’a appris la <strong>rigueur</strong>, la <strong>méthode</strong>, et l’<strong>art de structurer une pensée</strong>. Aujourd’hui, j’ai envie d’utiliser ces outils pour évoluer dans des <strong>univers qui m’inspirent profondément</strong> : la <strong>cosmétique</strong>, le <strong>luxe</strong>, le <strong>digital</strong>, le <strong>voyage</strong>, l’<strong>innovation</strong>.<br><br> Je suis convaincue que <strong>comprendre</strong> et <strong>aimer ce que l’on fait</strong> est la clé pour être <strong>performante</strong> et <strong>engagée</strong>. <strong>Curieuse</strong>, <strong>créative</strong> et <strong>déterminée</strong>, je suis à la recherche de mon <strong>premier emploi</strong> dès <strong>janvier 2026</strong>.`,
-        contact_btn: 'Me contacter',
-        exp_btn: 'Expériences',
+  <!-- EXPERIENCES -->
+  <section id="experiences">
+    <div class="s-head reveal">
+      <h2 class="serif" data-i18n="xp_title"></h2>
+      <p data-i18n="xp_sub"></p>
+    </div>
+    <div class="xp">
 
-        stages_title: 'Stages',
-        bcn_title: 'Barcelone — Junior Data & SEO Project Manager',
-        bcn_desc: `Stage de fin d’études (Juin – Déc 2025) chez Papernest, scale-up de la French Tech. Analyse de KPIs, automatisation de reportings et visualisation de données pour l’équipe Growth France, en collaboration avec les équipes Espagne et Italie.`,
-        bcn_bullets: [
-          'Data Visualisation : Tableau, Google Data Studio / Looker Studio, Power BI.',
-          'Analyse & Reporting : KPIs marketing, dashboards stratégiques (Excel, GA4, Coefficient).',
-          'Base de données : manipulation et requêtes SQL avancées (BigQuery, MySQL).',
-          'Automatisation : Python, JavaScript (extraction, reporting, data refresh).',
-          'Gestion de projet Data : coordination métiers, maintenance & évolution de dashboards.'
-        ],
-        bali_title: 'Bali — Data & Marketing Digital',
-        bali_desc: `Stage (Juin – Août 2024) au sein de l’agence 8 IN ASIA. Missions polyvalentes en marketing digital, gestion de contenu et accompagnement client.`,
-        bali_bullets: [
-          'Audit sémantique & élaboration du calendrier éditorial',
-          'Création du site <em>voyageabali.com</em> sous WordPress (Divi)',
-          'Optimisation SEO on-page et off-page',
-          'Suivi analytics (GA4, GSC) & reporting hebdomadaire',
-          'Animation des réseaux sociaux (+10k abonnés en 3 mois)',
-          'Accompagnement des voyageurs pour les activités (conseils, réservations, logistique)'
-        ],
-        bali_note: '🌟 Une des plus belles expériences de ma vie.',
+      <article class="card job featured reveal">
+        <div class="meta">
+          <div class="co"><img src="./assets/Chanel.png" alt="CHANEL"></div>
+          <div data-i18n="chanel_div"></div>
+          <div data-i18n="chanel_when"></div>
+          <div>Paris</div>
+          <span class="chip" data-i18n="pill_pm_short"></span>
+        </div>
+        <div>
+          <h3>Digital Experience Project Assistant</h3>
+          <ul data-i18n="chanel_list"></ul>
+          <div class="quote">
+            <q data-i18n="chanel_q"></q>
+            <div class="who"><span><strong>Olivier Bailleux</strong> · Digital Experience Manager, CHANEL</span><a class="link" href="./assets/Recommandation_CHANEL.pdf" target="_blank" data-i18n="read_letter"></a></div>
+          </div>
+        </div>
+      </article>
 
-        skills_title: 'Compétences',
-        tech_heading: 'Techniques',
-        tech_list: [
-          'Langages : Python, SQL, C (notions), Git',
-          'Data visualisation : Power BI, Looker Studio',
-          'Outils marketing : Google Analytics, Google Tag Manager',
-          'Machine Learning : scikit-learn, XGBoost, LightGBM, TensorFlow, PyTorch',
-          'NLP / LLM : Hugging Face, LangChain, GPT-4, Prompt Engineering',
-          'Data Engineering : Spark, Kafka, Hadoop',
-          'Bases de données : PostgreSQL, MongoDB, BigQuery',
-          'Cloud & outils : notions AWS'
-        ],
-        mkt_heading: 'Marketing digital',
-        mkt_list: [
-          'Google Search Console',
-          'Looker Studio (Data Studio)',
-          'Google Analytics 4 & Google Tag Manager',
-          'Ahrefs / Semrush',
-          'Notion (gestion contenu/process)',
-          'Suivi UTM & reporting',
-          'A/B testing léger',
-          'UI / UX : principes fondamentaux & bonnes pratiques',
-          'Notions de design sur Figma'
-        ],
+      <article class="card job reveal">
+        <div class="meta">
+          <div class="co"><img src="./assets/Papernest.png" alt="Papernest"></div>
+          <div data-i18n="pn_div"></div>
+          <div data-i18n="pn_when"></div>
+          <div data-i18n="pn_where"></div>
+          <span class="chip" data-i18n="pill_data_short"></span>
+        </div>
+        <div>
+          <h3>Junior Data Project Manager</h3>
+          <ul data-i18n="pn_list"></ul>
+          <div class="quote">
+            <q data-i18n="pn_q"></q>
+            <div class="who"><span><strong>Romane Rigaud</strong> · Digital Project Manager SEO, papernest</span><a class="link" href="./assets/Recommandation_Papernest.pdf" target="_blank" data-i18n="read_letter"></a></div>
+          </div>
+        </div>
+      </article>
 
-        projects_title: 'Projets d’école',
-        proj1_title: 'Projet de fin d’études : Système de recommandation d’articles scientifiques',
-        proj1_sub: 'Oct 2024 – Présent · (NLP & IA) — ESME',
-        proj1_list: [
-          'Développement d’un chatbot basé sur un LLM et un système RAG hybride',
-          'Optimisation du pipeline RAG (embeddings, recherche vectorielle)',
-          'Fine-tuning du LLM pour améliorer la pertinence et l’alignement'
-        ],
-        proj2_title: 'Projet : Prédiction des résultats aux Jeux Olympiques 2024',
-        proj2_sub: 'Fév – Juin 2024 · ESME',
-        proj2_list: [
-          'Scraping et automatisation de la collecte de données sportives',
-          'Nettoyage, préparation et stockage des performances passées',
-          'Modèles prédictifs en Python ; rapports automatisés et dashboards'
-        ],
+      <article class="card job small reveal">
+        <div class="meta">
+          <div class="co"><img src="./assets/8inAsia.png" alt="8 IN ASIA"></div>
+          <div data-i18n="asia_when"></div>
+        </div>
+        <div>
+          <h3 data-i18n="asia_t"></h3>
+          <p data-i18n="asia_p"></p>
+        </div>
+      </article>
 
-        edu_title: 'Écoles / Formation',
-        esme_title: 'ESME Sudria — Ingénierie',
-        esme_desc: 'Classe préparatoire intégrée + Cycle ingénieur. Parcours Big Data & IA, projets data/ML, gestion de projet, marketing digital.',
-        esme_chips: ['Python','ML','SQL'],
-        ist_title: 'IST Lisbonne — Exchange Program',
-        ist_desc: 'Semestre à l’Instituto Superior Técnico (2023–2024). Projets data/compute, équipes internationales.',
-        ist_chips: ['C++','Compute','Teamwork'],
+    </div>
+  </section>
 
-        languages_title: 'Langues',
-        lang_chips: ['🇫🇷 Français — natif','🇬🇧 Anglais — avancé','🇪🇸 Espagnol — intermédiaire'],
+  <!-- PROJETS -->
+  <section id="projets">
+    <div class="s-head reveal">
+      <h2 class="serif" data-i18n="proj_title"></h2>
+      <p data-i18n="proj_sub"></p>
+    </div>
+    <div class="projects">
+      <div class="card proj reveal">
+        <div class="k" data-i18n="p1_k"></div>
+        <h3 class="serif" data-i18n="p1_t"></h3>
+        <p data-i18n="p1_p"></p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">SentenceTransformers</span><span class="tag">FAISS</span><span class="tag">LLMs</span></div>
+      </div>
+      <div class="card proj reveal">
+        <div class="k" data-i18n="p2_k"></div>
+        <h3 class="serif" data-i18n="p2_t"></h3>
+        <p data-i18n="p2_p"></p>
+        <div class="tags"><span class="tag">Web scraping</span><span class="tag">Random Forest</span><span class="tag">XGBoost</span></div>
+      </div>
+      <div class="card proj reveal">
+        <div class="k" data-i18n="p3_k"></div>
+        <h3 class="serif">spill the tea</h3>
+        <p data-i18n="p3_p"></p>
+        <div class="tags"><span class="tag" data-i18n="p3_tag"></span><span class="tag">Python</span><span class="status" data-i18n="p3_status" style="margin-left:auto;align-self:center"></span></div>
+      </div>
+    </div>
+  </section>
 
-        jobs_title: 'Jobs étudiants',
-        jobs_list_html: `
-          <li><strong>🎾 Hôtesse événementielle — Roland-Garros 2025 (BNP Paribas)</strong><br>
-              <span style="color: var(--muted); font-size: 14px;">via Florence Doré · Paris · mai–juin 2025</span>
-          </li>
-          <li><strong>🍽️ Serveuse extra — Hôtel Fort Saint-Laurent</strong><br>
-              <span style="color: var(--muted); font-size: 14px;">Lyon · avr–mai 2025</span>
-          </li>
-          <li><strong>🏟️ Hôtesse — GL events</strong><br>
-              <span style="color: var(--muted); font-size: 14px;">via agence Profil · Lyon · déc 2021–juin 2024</span>
-              <ul class="list" style="margin-top: 6px;">
-                <li>Hôtesse VIP <strong>LOU Rugby</strong></li>
-                <li>Hôtesse Skybox <strong>Chanel</strong> — Amundi Evian Championship (2022)</li>
-                <li>Hôtesse VIP <strong>OL</strong></li>
-              </ul>
-          </li>
-          <li><strong>📺 Figurante TV — Agence CASSANDRA</strong><br>
-              <span style="color: var(--muted); font-size: 14px;">Paris · jan–juin 2024</span>
-          </li>
-          <li><strong>📚 Professeure particulière (maths/physique)</strong><br>
-              <span style="color: var(--muted); font-size: 14px;">Superprof · Lyon · sept 2021–juin 2022</span>
-          </li>
-          <li><strong>🍔 Équipière polyvalente — McDonald’s</strong><br>
-              <span style="color: var(--muted); font-size: 14px;">Caluire-et-Cuire · juil–août 2021</span>
-          </li>
-        `,
+  <!-- COMPETENCES -->
+  <section id="competences">
+    <div class="s-head reveal"><h2 class="serif" data-i18n="sk_title"></h2></div>
+    <div class="skills">
+      <div class="card sk reveal"><h4 data-i18n="sk1"></h4><div class="tags"><span class="tag">Python</span><span class="tag">Machine Learning</span><span class="tag" data-i18n="sk_pred"></span><span class="tag">RAG</span><span class="tag">LLMs</span><span class="tag">FAISS</span><span class="tag">Embeddings</span><span class="tag">NLP</span></div></div>
+      <div class="card sk reveal"><h4>Data Engineering</h4><div class="tags"><span class="tag">SQL</span><span class="tag">BigQuery</span><span class="tag">ETL / ELT</span><span class="tag" data-i18n="sk_pipe"></span><span class="tag" data-i18n="sk_model"></span><span class="tag" data-i18n="sk_quality"></span></div></div>
+      <div class="card sk reveal"><h4>Business Intelligence</h4><div class="tags"><span class="tag">Power BI</span><span class="tag">Tableau</span><span class="tag" data-i18n="sk_excel"></span><span class="tag">Dashboards</span><span class="tag" data-i18n="sk_kpi"></span><span class="tag" data-i18n="sk_report"></span></div></div>
+      <div class="card sk reveal"><h4 data-i18n="sk4"></h4><div class="tags"><span class="tag" data-i18n="sk_req"></span><span class="tag">User stories</span><span class="tag">Backlog</span><span class="tag">UAT</span><span class="tag">Agile / Scrum</span><span class="tag">Azure DevOps</span></div></div>
+    </div>
+  </section>
 
-        contact_title: 'Contact',
-        contact_btn_label: 'Me contacter'
-      },
+  <!-- FORMATION -->
+  <section id="formation">
+    <div class="s-head reveal"><h2 class="serif" data-i18n="edu_title"></h2></div>
+    <div class="edu">
+      <div class="card school reveal"><img src="./assets/ESME_Sudria.png" alt="ESME Sudria"><div><h4>ESME Sudria</h4><p data-i18n="esme_p"></p></div></div>
+      <div class="card school reveal"><img src="./assets/IST_Lisbon.png" alt="Instituto Superior Técnico"><div><h4>Instituto Superior Técnico</h4><p data-i18n="ist_p"></p></div></div>
+    </div>
+    <div class="more">
+      <div class="card reveal"><h4 data-i18n="lang_title"></h4><div class="tags" data-i18n="lang_tags"></div></div>
+      <div class="card reveal"><h4 data-i18n="int_title"></h4><div class="tags" data-i18n="int_tags"></div></div>
+    </div>
+  </section>
 
-      en: {
-        subtitle: 'Data & Digital Marketing Engineer — Analytics, visualization, automation.',
-        about: `My engineering school gave me much more than just <strong>technical skills</strong>, it taught me <strong>rigor</strong>, <strong>methodology</strong>, and the <strong>ability to structure ideas</strong>. Today, I want to apply these tools in <strong>industries that truly inspire me</strong>: <strong>cosmetics</strong>, <strong>luxury</strong>, <strong>digital</strong>, <strong>travel</strong>, and <strong>innovation</strong>. I strongly believe that <strong>understanding</strong> and <strong>loving what you do</strong> are key to being <strong>engaged</strong> and <strong>effective</strong>. <strong>Curious</strong>, <strong>creative</strong>, and <strong>determined</strong>, I’m looking for my <strong>first full-time position</strong> starting in <strong>January 2026</strong>.`,
-        contact_btn: 'Contact me',
-        exp_btn: 'Experience',
+  <!-- CONTACT -->
+  <div class="contact reveal" id="contact">
+    <h2 class="serif" data-i18n="c_title"></h2>
+    <p data-i18n="c_p"></p>
+    <div class="cta">
+      <a class="btn" href="mailto:bodeloison8@gmail.com">bodeloison8@gmail.com</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/bodeloison" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </div>
 
-        stages_title: 'Internships',
-        bcn_title: 'Barcelona — Junior Data & SEO Project Manager',
-        bcn_desc: `Final-year internship (Jun–Dec 2025) at Papernest (French Tech scale-up). KPI analysis, automated reporting and data visualization for the Growth team, in close collaboration with Spain and Italy.`,
-        bcn_bullets: [
-          'Data Visualization: Tableau, Google Data Studio / Looker Studio, Power BI.',
-          'Analytics & Reporting: marketing KPIs, executive dashboards (Excel, GA4, Coefficient).',
-          'Databases: advanced SQL manipulation and queries (BigQuery, MySQL).',
-          'Automation: Python, JavaScript (extraction, reporting, data refresh).',
-          'Data Project Management: cross-functional coordination, dashboard maintenance & evolution.'
-        ],
-        bali_title: 'Bali — Data & Digital Marketing',
-        bali_desc: `Internship (Jun–Aug 2024) at 8 IN ASIA agency. Hands-on digital marketing, content management and client support.`,
-        bali_bullets: [
-          'Semantic audit & editorial calendar',
-          'Built <em>voyageabali.com</em> on WordPress (Divi)',
-          'On-page and off-page SEO',
-          'Analytics tracking (GA4, GSC) & weekly reporting',
-          'Social growth: +10k followers in 3 months',
-          'Helped travelers book activities (advice, bookings, logistics)'
-        ],
-        bali_note: '🌟 One of the most meaningful experiences of my life.',
+  <footer>© <span id="yr"></span> Bo Deloison · Paris</footer>
+</main>
 
-        skills_title: 'Skills',
-        tech_heading: 'Technical',
-        tech_list: [
-          'Languages: Python, SQL, C (basics), Git',
-          'Data viz: Power BI, Looker Studio',
-          'Marketing tools: Google Analytics, Google Tag Manager',
-          'Machine Learning: scikit-learn, XGBoost, LightGBM, TensorFlow, PyTorch',
-          'NLP / LLM: Hugging Face, LangChain, GPT-4, Prompt Engineering',
-          'Data Engineering: Spark, Kafka, Hadoop',
-          'Databases: PostgreSQL, MongoDB, BigQuery',
-          'Cloud & tooling: basic AWS'
-        ],
-        mkt_heading: 'Digital Marketing',
-        mkt_list: [
-          'Google Search Console',
-          'Looker Studio (Data Studio)',
-          'Google Analytics 4 & Google Tag Manager',
-          'Ahrefs / Semrush',
-          'Notion (content/process management)',
-          'UTM tracking & reporting',
-          'Light A/B testing',
-          'UI / UX: fundamentals & best practices',
-          'Basic design skills using Figma'
-        ],
+<script>
+const I18N = {
+  fr: {
+    nav_profile:"Profil", nav_xp:"Expériences", nav_projects:"Projets", nav_contact:"Contact",
+    eyebrow:"Ingénieure Big Data · Paris · Disponible",
+    h1:"Data, IA et projets digitaux,<br><em>du besoin à la mise en ligne.</em>",
+    lead:"Ingénieure diplômée en Big Data, je traduis des besoins métier en solutions data et IA, et je coordonne les équipes qui les font vivre. Expériences chez CHANEL et papernest, en France et à l’international.",
+    pill_data:"<b>01</b> Data & IA", pill_pm:"<b>02</b> Gestion de projet",
+    pill_data_short:"Data & IA", pill_pm_short:"Gestion de projet",
+    btn_contact:"Me contacter",
+    badge:"ESME Sudria · Diplômée 2026",
+    f1:"de charge manuelle grâce à un outil de veille automatisé", f2:"graphiques data en temps réel déployés en production",
+    f3:"améliorations du Virtual Try-On mises en œuvre chez CHANEL", f4:"articles scientifiques traités par mon moteur de recommandation IA",
+    sides_title:"Deux expertises, un même fil", sides_sub:"La rigueur technique d’une ingénieure, la vision d’ensemble d’une cheffe de projet.",
+    side1_t:"Data & Intelligence Artificielle",
+    side1_p:"Pipelines de données, SQL et BigQuery, modèles de Machine Learning, systèmes RAG à base de LLMs : je construis des outils qui transforment la donnée en décisions et en produits.",
+    side2_t:"Gestion de projet digital",
+    side2_p:"Du recueil des besoins aux tests et au déploiement international : je fais le lien entre les métiers, les Product Owners et les équipes Tech & Data.",
+    tag_stake:"Coordination des parties prenantes",
+    xp_title:"Expériences", xp_sub:"Deux environnements exigeants, une maison de luxe et une scale-up de la French Tech.",
+    chanel_div:"Horlogerie & Joaillerie", chanel_when:"Janv. – Juil. 2026",
+    chanel_list:`<li>Pilotage du déploiement et de l’amélioration continue des services digitaux, <b>prise de rendez-vous en ligne, RSVP et Virtual Try-On</b>, sur plusieurs marchés internationaux, du besoin métier jusqu’aux tests et à la mise en production.</li>
+<li>Collaboration étroite avec le <b>Product Owner</b> et les équipes <b>Tech & Data</b> pour faire évoluer l’application de gestion des rendez-vous en boutique, en traduisant les retours des marchés en spécifications fonctionnelles.</li>
+<li>Analyse des retours utilisateurs : <b>8 pistes d’amélioration</b> du Virtual Try-On identifiées, <b>3 mises en œuvre</b>.</li>
+<li>Accompagnement des équipes et des marchés : <b>UAT</b>, documentation, onboarding et support fonctionnel ; suivi des bugs et des évolutions dans <b>Azure DevOps</b>.</li>`,
+    chanel_q:"Bo s’est distinguée par sa curiosité, sa capacité d’analyse et sa manière de s’investir dans les sujets qui lui ont été confiés.",
+    read_letter:"Lire la lettre de recommandation",
+    pn_div:"Scale-up French Tech 120", pn_when:"Juin – Déc. 2025", pn_where:"Barcelone",
+    pn_list:`<li>Conception et déploiement d’un <b>outil automatisé de veille des offres d’électricité</b> (prix, changements d’offres) : <b>−40 % de charge manuelle</b> pour les rédacteurs.</li>
+<li>Déploiement de <b>14 graphiques data en temps réel</b> sur le site malgré les limites du CMS, alimentés par les datasets des Data Analysts.</li>
+<li>Développement de composants web HTML/CSS et d’un <b>outil de visibilité dans les moteurs de recherche IA</b>.</li>
+<li>Analyse de la performance du site avec <b>SQL, BigQuery</b> et Search Console, en lien avec les équipes Data, Product et Tech en France, Espagne et Italie.</li>`,
+    pn_q:"Quelques semaines seulement après son arrivée, Bo est devenue la référente de l’équipe sur les sujets techniques, notamment liés à la Data.",
+    asia_when:"Juin – Août 2024 · Bali", asia_t:"Digital Project Intern",
+    asia_p:"Création et lancement de bout en bout du site voyageabali.com : concept, architecture, UX, stratégie de contenu et mise en ligne. Développement de partenariats avec des hôtels, restaurants et acteurs du tourisme locaux.",
+    proj_title:"Projets Data & IA", proj_sub:"Des projets menés de la collecte des données jusqu’au modèle et à sa restitution.",
+    p1_k:"Jan – Juin 2025 · ESME, dir. Pr Ala Bayoudh", p1_t:"Moteur de recommandation d’articles scientifiques",
+    p1_p:"Système IA de bout en bout sur plus de 50 000 articles : nettoyage, recherche sémantique et vectorielle, classement et génération dans une architecture RAG hybride.",
+    p2_k:"Fév – Juin 2024 · ESME", p2_t:"Prédiction de médailles, JO Paris 2024",
+    p2_p:"Modèle de Machine Learning estimant le potentiel de médaille des judokas français, à partir de données collectées par web scraping, puis comparaison de modèles supervisés.",
+    p3_k:"Projet personnel · 2026", p3_p:"Application web qui calcule un score de proximité avec ses contacts à partir de son propre export Instagram : pondération dans le temps, asymétrie des échanges.",
+    p3_tag:"Application web", p3_status:"● En cours",
+    sk_title:"Compétences", sk1:"IA & Machine Learning", sk4:"Produit & delivery",
+    sk_pred:"Modélisation prédictive", sk_pipe:"Pipelines de données", sk_model:"Modélisation de données", sk_quality:"Qualité des données",
+    sk_excel:"Excel avancé", sk_kpi:"Analyse de KPIs", sk_report:"Reporting automatisé", sk_req:"Recueil des besoins",
+    edu_title:"Formation",
+    esme_p:"Diplôme d’ingénieur, Big Data & Marketing Digital · Lyon & Paris · 2020 – 2026",
+    ist_p:"Semestre d’échange, informatique et systèmes data · Lisbonne · 2023 – 2024",
+    lang_title:"Langues", lang_tags:'<span class="tag">Français · natif</span><span class="tag">Anglais · C1</span><span class="tag">Espagnol · A2</span>',
+    int_title:"Centres d’intérêt", int_tags:'<span class="tag">Luxe & beauté</span><span class="tag">IA & nouvelles technologies</span><span class="tag">Voyage</span><span class="tag">Surf · Wake · Snowboard</span><span class="tag">Boxe</span>',
+    c_title:"Travaillons ensemble", c_p:"Je recherche un poste en data & IA ou en gestion de projet digital, à Paris ou à l’international.",
+  },
+  en: {
+    nav_profile:"Profile", nav_xp:"Experience", nav_projects:"Projects", nav_contact:"Contact",
+    eyebrow:"Big Data Engineer · Paris · Available",
+    h1:"Data, AI and digital projects,<br><em>from requirements to release.</em>",
+    lead:"A Big Data engineering graduate, I translate business needs into data and AI solutions, and coordinate the teams that bring them to life. Experience at CHANEL and papernest, in France and abroad.",
+    pill_data:"<b>01</b> Data & AI", pill_pm:"<b>02</b> Project management",
+    pill_data_short:"Data & AI", pill_pm_short:"Project management",
+    btn_contact:"Get in touch",
+    badge:"ESME Sudria · Class of 2026",
+    f1:"manual workload thanks to an automated monitoring tool", f2:"real-time data charts deployed to production",
+    f3:"Virtual Try-On improvements implemented at CHANEL", f4:"scientific articles processed by my AI recommendation engine",
+    sides_title:"Two skill sets, one thread", sides_sub:"An engineer’s technical rigour, a project manager’s big picture.",
+    side1_t:"Data & Artificial Intelligence",
+    side1_p:"Data pipelines, SQL and BigQuery, Machine Learning models, LLM-based RAG systems: I build tools that turn data into decisions and products.",
+    side2_t:"Digital project management",
+    side2_p:"From requirements gathering to testing and international rollout: I bridge business teams, Product Owners and Tech & Data teams.",
+    tag_stake:"Stakeholder coordination",
+    xp_title:"Experience", xp_sub:"Two demanding environments: a luxury Maison and a French Tech scale-up.",
+    chanel_div:"Watches & Fine Jewelry", chanel_when:"Jan – Jul 2026",
+    chanel_list:`<li>Managed the deployment and continuous improvement of digital services, <b>Online Appointment Booking, RSVP and Virtual Try-On</b>, across international markets, from business requirements to testing and release.</li>
+<li>Worked closely with the <b>Product Owner</b> and <b>Tech & Data</b> teams to enhance the in-store appointment management app, translating market feedback into functional requirements.</li>
+<li>Analysed user feedback and identified <b>8 Virtual Try-On improvement opportunities</b>, <b>3 of which were implemented</b>.</li>
+<li>Supported internal teams and markets through <b>UAT</b>, documentation, onboarding and functional support; tracked bugs and enhancements in <b>Azure DevOps</b>.</li>`,
+    chanel_q:"Bo stood out for her curiosity, her analytical skills and the way she committed herself to the topics entrusted to her.",
+    read_letter:"Read the recommendation letter (FR)",
+    pn_div:"French Tech 120 scale-up", pn_when:"Jun – Dec 2025", pn_where:"Barcelona",
+    pn_list:`<li>Designed and deployed an <b>automated electricity offer monitoring tool</b> (pricing, product changes), <b>cutting copywriters’ manual workload by 40%</b>.</li>
+<li>Deployed <b>14 live, data-driven charts</b> on the website despite CMS limitations, powered by datasets from the Data Analysts.</li>
+<li>Built custom HTML/CSS web components and an <b>AI search visibility tool</b>.</li>
+<li>Analysed website performance with <b>SQL, BigQuery</b> and Search Console, working with Data, Product and Tech teams across France, Spain and Italy.</li>`,
+    pn_q:"Only a few weeks after joining, Bo became the team’s go-to person for technical topics, especially Data.",
+    asia_when:"Jun – Aug 2024 · Bali", asia_t:"Digital Project Intern",
+    asia_p:"Created and launched voyageabali.com end to end: concept, site structure, UX, content strategy and go-live. Built partnerships with local hotels, restaurants and tourism businesses.",
+    proj_title:"Data & AI projects", proj_sub:"Projects carried from data collection all the way to the model and its insights.",
+    p1_k:"Jan – Jun 2025 · ESME, supervised by Prof. Ala Bayoudh", p1_t:"Scientific article recommendation engine",
+    p1_p:"End-to-end AI system over 50,000+ articles: cleaning, semantic and vector search, ranking and generation within a hybrid RAG architecture.",
+    p2_k:"Feb – Jun 2024 · ESME", p2_t:"Medal prediction, Paris 2024 Olympics",
+    p2_p:"Machine Learning model estimating the medal potential of French judo athletes, built on web-scraped data, with a comparison of supervised models.",
+    p3_k:"Personal project · 2026", p3_p:"Web app that computes a closeness score with your contacts from your own Instagram export: time weighting and interaction asymmetry.",
+    p3_tag:"Web app", p3_status:"● In progress",
+    sk_title:"Skills", sk1:"AI & Machine Learning", sk4:"Product & delivery",
+    sk_pred:"Predictive modelling", sk_pipe:"Data pipelines", sk_model:"Data modelling", sk_quality:"Data quality",
+    sk_excel:"Advanced Excel", sk_kpi:"KPI analysis", sk_report:"Automated reporting", sk_req:"Requirements gathering",
+    edu_title:"Education",
+    esme_p:"Engineering degree, Big Data & Digital Marketing · Lyon & Paris · 2020 – 2026",
+    ist_p:"Exchange semester, computing & data-driven systems · Lisbon · 2023 – 2024",
+    lang_title:"Languages", lang_tags:'<span class="tag">French · native</span><span class="tag">English · C1</span><span class="tag">Spanish · A2</span>',
+    int_title:"Interests", int_tags:'<span class="tag">Luxury & beauty</span><span class="tag">AI & emerging tech</span><span class="tag">Travel</span><span class="tag">Surf · Wake · Snowboard</span><span class="tag">Boxing</span>',
+    c_title:"Let’s work together", c_p:"I’m looking for a role in data & AI or digital project management, in Paris or abroad.",
+  }
+};
 
-        projects_title: 'School projects',
-        proj1_title: 'Capstone: Scientific article recommendation system',
-        proj1_sub: 'Oct 2024 – Present · (NLP & AI) — ESME',
-        proj1_list: [
-          'Chatbot on top of an LLM with a hybrid RAG system',
-          'RAG pipeline optimization (embeddings, vector search)',
-          'LLM fine-tuning to improve relevance and alignment'
-        ],
-        proj2_title: 'Project: Predicting Paris 2024 Olympic results',
-        proj2_sub: 'Feb – Jun 2024 · ESME',
-        proj2_list: [
-          'Scraping + automated collection of sports data',
-          'Cleaning, preparation and storage of historical performance',
-          'Predictive models in Python; automated reports & dashboards'
-        ],
+function store(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v);}catch(e){ return null; } }
 
-        edu_title: 'Education',
-        esme_title: 'ESME Sudria — Engineering',
-        esme_desc: 'Integrated prep + engineering cycle. Big Data & AI track, data/ML projects, project management, digital marketing.',
-        esme_chips: ['Python','ML','SQL'],
-        ist_title: 'IST Lisbon — Exchange Program',
-        ist_desc: 'Semester at Instituto Superior Técnico (2023–2024). Data/compute projects, international teams.',
-        ist_chips: ['C++','Compute','Teamwork'],
+function applyLang(lang){
+  const dict = I18N[lang] || I18N.fr;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const v = dict[el.dataset.i18n];
+    if(v !== undefined) el.innerHTML = v;
+  });
+  document.documentElement.lang = lang;
+  document.getElementById('l-fr').classList.toggle('on', lang==='fr');
+  document.getElementById('l-en').classList.toggle('on', lang==='en');
+  store('lang', lang);
+}
 
-        languages_title: 'Languages',
-        lang_chips: ['🇫🇷 French — native','🇬🇧 English — advanced','🇪🇸 Spanish — intermediate'],
+const sw = document.getElementById('langSwitch');
+const initial = store('lang') || ((navigator.language||'fr').toLowerCase().startsWith('fr') ? 'fr' : 'en');
+sw.checked = initial === 'en';
+applyLang(initial);
+sw.addEventListener('change', ()=> applyLang(sw.checked ? 'en' : 'fr'));
 
-        jobs_title: 'Student jobs',
-        jobs_list_html: `
-          <li><strong>🎾 Event Hostess — Roland-Garros 2025 (BNP Paribas)</strong><br>
-              <span style="color: var(--muted); font-size: 14px;">via Florence Doré · Paris · May–June 2025</span>
-          </li>
-          <li><strong>🍽️ Waitress (extra shifts) — Hôtel Fort Saint-Laurent</strong><br>
-              <span style="color: var(--muted); font-size: 14px;">Lyon · Apr–May 2025</span>
-          </li>
-          <li><strong>🏟️ Hostess — GL events</strong><br>
-              <span style="color: var(--muted); font-size: 14px;">via Profil agency · Lyon · Dec 2021–Jun 2024</span>
-              <ul class="list" style="margin-top: 6px;">
-                <li>VIP Hostess <strong>LOU Rugby</strong></li>
-                <li>Skybox Hostess <strong>Chanel</strong> — Amundi Evian Championship (2022)</li>
-                <li>VIP Hostess <strong>OL</strong></li>
-              </ul>
-          </li>
-          <li><strong>📺 TV Extra — Agence CASSANDRA</strong><br>
-              <span style="color: var(--muted); font-size: 14px;">Paris · Jan–Jun 2024</span>
-          </li>
-          <li><strong>📚 Private Tutor (Maths/Physics)</strong><br>
-              <span style="color: var(--muted); font-size: 14px;">Superprof · Lyon · Sept 2021–Jun 2022</span>
-          </li>
-          <li><strong>🍔 Crew Member — McDonald’s</strong><br>
-              <span style="color: var(--muted); font-size: 14px;">Caluire-et-Cuire · Jul–Aug 2021</span>
-          </li>
-        `,
-
-        contact_title: 'Contact',
-        contact_btn_label: 'Contact me'
-      }
-    };
-
-    // Helpers
-    function renderList(el, items){ el.innerHTML = items.map(i=>`<li>${i}</li>`).join(''); }
-    function renderChips(el, items){ el.innerHTML = items.map(c=>`<span class="chip">${c}</span>`).join(''); }
-
-    function applyLang(lang){
-      const L = I18N[lang] || I18N.fr;
-
-      // Header / hero
-      document.getElementById('subtitle').innerHTML = L.subtitle;
-      document.getElementById('about').innerHTML = L.about;
-      document.getElementById('btn-contact').textContent = L.contact_btn;
-      document.getElementById('btn-exp').textContent = L.exp_btn;
-
-      // Stages
-      document.getElementById('stages-title').textContent = L.stages_title;
-      document.getElementById('bcn-title').textContent = L.bcn_title;
-      document.getElementById('bcn-desc').innerHTML = L.bcn_desc;
-      renderList(document.getElementById('bcn-bullets'), L.bcn_bullets);
-
-      document.getElementById('bali-title').textContent = L.bali_title;
-      document.getElementById('bali-desc').innerHTML = L.bali_desc;
-      renderList(document.getElementById('bali-bullets'), L.bali_bullets);
-      document.getElementById('bali-note').textContent = L.bali_note;
-
-      // Compétences
-      document.getElementById('skills-title').textContent = L.skills_title;
-      document.getElementById('tech-heading').textContent = L.tech_heading;
-      renderList(document.getElementById('tech-list'), L.tech_list);
-      document.getElementById('mkt-heading').textContent = L.mkt_heading;
-      renderList(document.getElementById('mkt-list'), L.mkt_list);
-
-      // Projets
-      document.getElementById('projects-title').textContent = L.projects_title;
-      document.getElementById('proj1-title').textContent = L.proj1_title;
-      document.getElementById('proj1-sub').textContent = L.proj1_sub;
-      renderList(document.getElementById('proj1-list'), L.proj1_list);
-      document.getElementById('proj2-title').textContent = L.proj2_title;
-      document.getElementById('proj2-sub').textContent = L.proj2_sub;
-      renderList(document.getElementById('proj2-list'), L.proj2_list);
-
-      // Formation
-      document.getElementById('edu-title').textContent = L.edu_title;
-      document.getElementById('esme-title').textContent = L.esme_title;
-      document.getElementById('esme-desc').textContent = L.esme_desc;
-      renderChips(document.getElementById('esme-chips'), L.esme_chips);
-      document.getElementById('ist-title').textContent = L.ist_title;
-      document.getElementById('ist-desc').textContent = L.ist_desc;
-      renderChips(document.getElementById('ist-chips'), L.ist_chips);
-
-      // Langues
-      document.getElementById('languages-title').textContent = L.languages_title;
-      renderChips(document.getElementById('lang-chips'), L.lang_chips);
-
-      // Jobs
-      document.getElementById('jobs-title').textContent = L.jobs_title;
-      document.getElementById('jobs-list').innerHTML = L.jobs_list_html;
-
-      // Contact
-      document.getElementById('contact-title').textContent = L.contact_title;
-      document.getElementById('btn-contact').textContent = L.contact_btn_label;
-
-      // html lang attr + persist
-      document.documentElement.lang = (lang==='en' ? 'en' : 'fr');
-      localStorage.setItem('lang', lang);
-    }
-
-    // Init
-    const sw = document.getElementById('langSwitch');
-    const saved = localStorage.getItem('lang') || 'fr';
-    sw.checked = (saved === 'en');
-    applyLang(saved);
-    sw.addEventListener('change', ()=> applyLang(sw.checked ? 'en' : 'fr'));
-  </script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+const bar = document.getElementById('top');
+addEventListener('scroll', ()=> bar.classList.toggle('scrolled', scrollY > 8), {passive:true});
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }), {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
 </body>
 </html>
