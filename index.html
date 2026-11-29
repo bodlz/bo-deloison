@@ -73,18 +73,17 @@
 
   /* Sections */
   section{padding:96px 0 0}
-  .s-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:36px}
+  .s-head{margin-bottom:28px}
   .s-head h2{font-size:clamp(26px,2.8vw,34px);line-height:1.15;margin:0}
-  .s-head p{color:var(--muted);margin:0;max-width:420px;font-size:15px}
-  @media (max-width:820px){.s-head{flex-direction:column;gap:10px}}
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .s-head p{color:var(--muted);margin:8px 0 0;font-size:15.5px}
+    .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
 
   /* Two sides */
   .sides{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  .side{padding:34px}
+  .side{padding:28px 30px}
   .side .k{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
   .side h3{font-size:22px;margin:10px 0 12px}
-  .side p{color:var(--muted);margin:0 0 20px}
+  .side p{color:var(--muted);margin:0 0 18px;font-size:15px}
   .tags{display:flex;flex-wrap:wrap;gap:6px}
   .tag{font-size:12.5px;padding:5px 11px;border-radius:999px;background:var(--tint);color:#3b3d42}
   @media (max-width:820px){.sides{grid-template-columns:1fr}}
@@ -96,17 +95,20 @@
   .job .co{font-family:Inter,sans-serif;font-size:22px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);margin-bottom:14px;min-height:44px;display:flex;align-items:center}
   .job .co img{height:44px;width:auto}
   .job .meta div{margin-bottom:4px}
+  .job .meta .coname{font-family:Inter,sans-serif;font-size:15px;font-weight:600;color:var(--ink);margin-bottom:6px}
   .job .meta .chip{display:inline-block;margin-top:14px;font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
   .job h3{font-size:20px;font-weight:600;margin:0 0 14px;letter-spacing:-.01em}
-  .job ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
-  .job li{position:relative;padding-left:20px;color:#3b3d42;font-size:15px}
-  .job li:before{content:"";position:absolute;left:0;top:11px;width:8px;height:1.5px;background:var(--soft)}
+  .job ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px}
+  .job li{color:#3b3d42;font-size:15px}
+  .job li::marker{color:#b5b6ba}
   .job li b{color:var(--ink);font-weight:600}
-  .quote{margin-top:26px;padding:4px 0 4px 20px;border-left:2px solid var(--ink);display:flex;flex-direction:column;gap:12px}
-  .quote q{font-size:15.5px;line-height:1.55;color:#2b2d31;quotes:"“" "”"}
+  .quote{margin-top:24px;padding:18px 20px;border-radius:14px;background:var(--tint);display:flex;flex-direction:column;gap:10px}
+  .quote .rk{font-family:Inter,sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  html[lang=fr] .quote q{quotes:"« " " »"}
+  .quote q{font-size:15px;line-height:1.55;color:var(--ink);quotes:"“" "”"}
   .quote .who{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
   .quote .who strong{color:var(--ink);font-weight:600}
-  .link{font-size:13px;font-weight:600;color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:1px}
+  .link{font-family:Inter,sans-serif;font-size:13px;font-weight:600;color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:1px}
   .job.small{padding:26px 36px}
   .job.small h3{margin-bottom:6px}
   .job.small p{margin:0;color:var(--muted);font-size:15px}
@@ -140,12 +142,11 @@
   @media (max-width:820px){.edu,.more{grid-template-columns:1fr}}
 
   /* Contact */
-  .contact{margin:96px 0 0;padding:64px 48px;text-align:center;background:var(--ink);color:#fff;border-radius:28px}
-  .contact h2{font-size:clamp(28px,3.2vw,40px);line-height:1.08;margin:0 0 14px}
-  .contact p{color:#b9bbc0;margin:0 auto 30px;max-width:480px}
-  .contact .btn{background:#fff;color:var(--ink);border-color:#fff}
-  .contact .btn.ghost{background:transparent;color:#fff;border-color:#3a3b3f}
-  .contact .cta{justify-content:center}
+  .contact{margin:40px 0 0;padding:16px 22px;border:1px solid var(--line);border-radius:14px;background:var(--surface);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .contact h2{font-size:15px;font-weight:600;letter-spacing:0;margin:0 10px 0 0;display:inline}
+  .contact p{display:inline;color:var(--muted);margin:0;font-size:14.5px}
+  .contact .cta{gap:8px}
+  .contact .btn{padding:8px 15px;font-size:13px}
   footer{padding:36px 0 48px;text-align:center;color:var(--soft);font-size:13px}
 
   .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
@@ -203,18 +204,16 @@
   <section id="profil">
     <div class="s-head reveal">
       <h2 class="serif" data-i18n="sides_title"></h2>
-      <p data-i18n="sides_sub"></p>
+      
     </div>
     <div class="sides">
       <div class="card side reveal">
-        <div class="k">01</div>
-        <h3 class="serif" data-i18n="side1_t"></h3>
+                <h3 class="serif" data-i18n="side1_t"></h3>
         <p data-i18n="side1_p"></p>
         <div class="tags"><span class="tag">Python</span><span class="tag">SQL · BigQuery</span><span class="tag">RAG · LLMs</span><span class="tag">FAISS</span><span class="tag">Machine Learning</span><span class="tag">Power BI</span></div>
       </div>
       <div class="card side reveal">
-        <div class="k">02</div>
-        <h3 class="serif" data-i18n="side2_t"></h3>
+                <h3 class="serif" data-i18n="side2_t"></h3>
         <p data-i18n="side2_p"></p>
         <div class="tags"><span class="tag">User stories</span><span class="tag">UAT</span><span class="tag">Agile / Scrum</span><span class="tag">Azure DevOps</span><span class="tag">Jira · Confluence</span><span class="tag" data-i18n="tag_stake"></span></div>
       </div>
@@ -225,14 +224,14 @@
   <section id="experiences">
     <div class="s-head reveal">
       <h2 class="serif" data-i18n="xp_title"></h2>
-      <p data-i18n="xp_sub"></p>
+      
     </div>
     <div class="xp">
 
       <article class="card job featured reveal">
         <div class="meta">
           <div class="co"><img src="./assets/Chanel.png" alt="CHANEL"></div>
-          <div data-i18n="chanel_div"></div>
+          <div class="coname">CHANEL</div>
           <div data-i18n="chanel_when"></div>
           <div>Paris</div>
           <span class="chip" data-i18n="pill_pm_short"></span>
@@ -241,6 +240,7 @@
           <h3>Digital Experience Project Assistant</h3>
           <ul data-i18n="chanel_list"></ul>
           <div class="quote">
+            <div class="rk" data-i18n="reco_k"></div>
             <q data-i18n="chanel_q"></q>
             <div class="who"><span><strong>Olivier Bailleux</strong> · Digital Experience Manager, CHANEL</span><a class="link" href="./assets/Recommandation_CHANEL.pdf" target="_blank" data-i18n="read_letter"></a></div>
           </div>
@@ -250,7 +250,7 @@
       <article class="card job reveal">
         <div class="meta">
           <div class="co"><img src="./assets/Papernest.png" alt="Papernest"></div>
-          <div data-i18n="pn_div"></div>
+          <div class="coname">papernest</div>
           <div data-i18n="pn_when"></div>
           <div data-i18n="pn_where"></div>
           <span class="chip" data-i18n="pill_data_short"></span>
@@ -259,6 +259,7 @@
           <h3>Junior Data Project Manager</h3>
           <ul data-i18n="pn_list"></ul>
           <div class="quote">
+            <div class="rk" data-i18n="reco_k"></div>
             <q data-i18n="pn_q"></q>
             <div class="who"><span><strong>Romane Rigaud</strong> · Digital Project Manager SEO, papernest</span><a class="link" href="./assets/Recommandation_Papernest.pdf" target="_blank" data-i18n="read_letter"></a></div>
           </div>
@@ -268,6 +269,7 @@
       <article class="card job small reveal">
         <div class="meta">
           <div class="co"><img src="./assets/8inAsia.png" alt="8 IN ASIA"></div>
+          <div class="coname">8 IN ASIA</div>
           <div data-i18n="asia_when"></div>
         </div>
         <div>
@@ -276,6 +278,13 @@
         </div>
       </article>
 
+    </div>
+    <div class="contact reveal" id="contact">
+      <div><h2 data-i18n="c_title"></h2><p data-i18n="c_p"></p></div>
+      <div class="cta">
+        <a class="btn" href="mailto:bodeloison8@gmail.com" data-i18n="btn_contact"></a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/bodeloison" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
     </div>
   </section>
 
@@ -331,24 +340,16 @@
     </div>
   </section>
 
-  <!-- CONTACT -->
-  <div class="contact reveal" id="contact">
-    <h2 class="serif" data-i18n="c_title"></h2>
-    <p data-i18n="c_p"></p>
-    <div class="cta">
-      <a class="btn" href="mailto:bodeloison8@gmail.com">bodeloison8@gmail.com</a>
-      <a class="btn ghost" href="https://www.linkedin.com/in/bodeloison" target="_blank" rel="noopener">LinkedIn ↗</a>
-    </div>
-  </div>
 
-  <footer>© <span id="yr"></span> Bo Deloison · Paris</footer>
+  <footer>© <span id="yr"></span> Bo Deloison</footer>
 </main>
 
 <script>
 const I18N = {
   fr: {
+    reco_k:"Recommandation",
     nav_profile:"Profil", nav_xp:"Expériences", nav_projects:"Projets", nav_contact:"Contact",
-    eyebrow:"Ingénieure Big Data · Paris · Disponible",
+    eyebrow:"Ingénieure Big Data · Paris / Lyon · Mobile à l’international",
     h1:"Data, IA et projets digitaux,<br><em>du besoin à la mise en ligne.</em>",
     lead:"Ingénieure diplômée en Big Data, je traduis des besoins métier en solutions data et IA, et je coordonne les équipes qui les font vivre. Expériences chez CHANEL et papernest, en France et à l’international.",
     pill_data:"<b>01</b> Data & IA", pill_pm:"<b>02</b> Gestion de projet",
@@ -357,28 +358,28 @@ const I18N = {
     badge:"ESME Sudria · Diplômée 2026",
     f1:"de charge manuelle grâce à un outil de veille automatisé", f2:"graphiques data en temps réel déployés en production",
     f3:"améliorations du Virtual Try-On mises en œuvre chez CHANEL", f4:"articles scientifiques traités par mon moteur de recommandation IA",
-    sides_title:"Deux expertises, un même fil", sides_sub:"La rigueur technique d’une ingénieure, la vision d’ensemble d’une cheffe de projet.",
+    sides_title:"Deux expertises", sides_sub:"Data & IA d’un côté, gestion de projet de l’autre.",
     side1_t:"Data & Intelligence Artificielle",
-    side1_p:"Pipelines de données, SQL et BigQuery, modèles de Machine Learning, systèmes RAG à base de LLMs : je construis des outils qui transforment la donnée en décisions et en produits.",
+    side1_p:"Conception de solutions data et IA au service des enjeux métier : pipelines de données (SQL, BigQuery), modèles de Machine Learning et systèmes RAG à base de LLMs.",
     side2_t:"Gestion de projet digital",
-    side2_p:"Du recueil des besoins aux tests et au déploiement international : je fais le lien entre les métiers, les Product Owners et les équipes Tech & Data.",
+    side2_p:"Pilotage de projets digitaux de bout en bout, du recueil des besoins à la mise en production, en coordination avec les Product Owners, les équipes Tech & Data et les marchés internationaux.",
     tag_stake:"Coordination des parties prenantes",
-    xp_title:"Expériences", xp_sub:"Deux environnements exigeants, une maison de luxe et une scale-up de la French Tech.",
+    xp_title:"Expériences", xp_sub:"Luxe, French Tech et voyage, en France, en Espagne et en Indonésie.",
     chanel_div:"Horlogerie & Joaillerie", chanel_when:"Janv. – Juil. 2026",
-    chanel_list:`<li>Pilotage du déploiement et de l’amélioration continue des services digitaux, <b>prise de rendez-vous en ligne, RSVP et Virtual Try-On</b>, sur plusieurs marchés internationaux, du besoin métier jusqu’aux tests et à la mise en production.</li>
-<li>Collaboration étroite avec le <b>Product Owner</b> et les équipes <b>Tech & Data</b> pour faire évoluer l’application de gestion des rendez-vous en boutique, en traduisant les retours des marchés en spécifications fonctionnelles.</li>
-<li>Analyse des retours utilisateurs : <b>8 pistes d’amélioration</b> du Virtual Try-On identifiées, <b>3 mises en œuvre</b>.</li>
-<li>Accompagnement des équipes et des marchés : <b>UAT</b>, documentation, onboarding et support fonctionnel ; suivi des bugs et des évolutions dans <b>Azure DevOps</b>.</li>`,
+    chanel_list:`<li>Déploiement de la <b>prise de rendez-vous en ligne</b>, du <b>RSVP</b> et du <b>Virtual Try-On</b> sur plusieurs marchés internationaux, du besoin métier à la mise en production.</li>
+<li>Évolution de l’application de rendez-vous en boutique avec le <b>Product Owner</b> et les équipes <b>Tech & Data</b>.</li>
+<li>8 améliorations du Virtual Try-On proposées à partir des retours utilisateurs, dont 3 mises en œuvre.</li>
+<li>Recette (<b>UAT</b>), documentation, formation et support des marchés ; suivi dans <b>Azure DevOps</b>.</li>`,
     chanel_q:"Bo s’est distinguée par sa curiosité, sa capacité d’analyse et sa manière de s’investir dans les sujets qui lui ont été confiés.",
-    read_letter:"Lire la lettre de recommandation",
+    read_letter:"Lire la lettre (PDF)",
     pn_div:"Scale-up French Tech 120", pn_when:"Juin – Déc. 2025", pn_where:"Barcelone",
-    pn_list:`<li>Conception et déploiement d’un <b>outil automatisé de veille des offres d’électricité</b> (prix, changements d’offres) : <b>−40 % de charge manuelle</b> pour les rédacteurs.</li>
-<li>Déploiement de <b>14 graphiques data en temps réel</b> sur le site malgré les limites du CMS, alimentés par les datasets des Data Analysts.</li>
+    pn_list:`<li>Création d’un <b>outil automatisé de veille des offres d’électricité</b> : 40 % de travail manuel en moins pour les rédacteurs.</li>
+<li>Intégration de <b>14 graphiques data en temps réel</b> sur le site, malgré les limites du CMS.</li>
 <li>Développement de composants web HTML/CSS et d’un <b>outil de visibilité dans les moteurs de recherche IA</b>.</li>
-<li>Analyse de la performance du site avec <b>SQL, BigQuery</b> et Search Console, en lien avec les équipes Data, Product et Tech en France, Espagne et Italie.</li>`,
+<li>Analyse de performance avec <b>SQL, BigQuery</b> et Search Console, avec les équipes Data, Product et Tech de France, d’Espagne et d’Italie.</li>`,
     pn_q:"Quelques semaines seulement après son arrivée, Bo est devenue la référente de l’équipe sur les sujets techniques, notamment liés à la Data.",
     asia_when:"Juin – Août 2024 · Bali", asia_t:"Digital Project Intern",
-    asia_p:"Création et lancement de bout en bout du site voyageabali.com : concept, architecture, UX, stratégie de contenu et mise en ligne. Développement de partenariats avec des hôtels, restaurants et acteurs du tourisme locaux.",
+    asia_p:"Création et lancement du site voyageabali.com, du concept à la mise en ligne. Partenariats avec des hôtels, restaurants et acteurs du tourisme locaux.",
     proj_title:"Projets Data & IA", proj_sub:"Des projets menés de la collecte des données jusqu’au modèle et à sa restitution.",
     p1_k:"Jan – Juin 2025 · ESME, dir. Pr Ala Bayoudh", p1_t:"Moteur de recommandation d’articles scientifiques",
     p1_p:"Système IA de bout en bout sur plus de 50 000 articles : nettoyage, recherche sémantique et vectorielle, classement et génération dans une architecture RAG hybride.",
@@ -394,11 +395,12 @@ const I18N = {
     ist_p:"Semestre d’échange, informatique et systèmes data · Lisbonne · 2023 – 2024",
     lang_title:"Langues", lang_tags:'<span class="tag">Français · natif</span><span class="tag">Anglais · C1</span><span class="tag">Espagnol · A2</span>',
     int_title:"Centres d’intérêt", int_tags:'<span class="tag">Luxe & beauté</span><span class="tag">IA & nouvelles technologies</span><span class="tag">Voyage</span><span class="tag">Surf · Wake · Snowboard</span><span class="tag">Boxe</span>',
-    c_title:"Travaillons ensemble", c_p:"Je recherche un poste en data & IA ou en gestion de projet digital, à Paris ou à l’international.",
+    c_title:"Travaillons ensemble.", c_p:"Ouverte à un poste en data & IA ou en gestion de projet, en France ou à l’international.",
   },
   en: {
+    reco_k:"Recommendation",
     nav_profile:"Profile", nav_xp:"Experience", nav_projects:"Projects", nav_contact:"Contact",
-    eyebrow:"Big Data Engineer · Paris · Available",
+    eyebrow:"Big Data Engineer · Paris / Lyon · Open to international roles",
     h1:"Data, AI and digital projects,<br><em>from requirements to release.</em>",
     lead:"A Big Data engineering graduate, I translate business needs into data and AI solutions, and coordinate the teams that bring them to life. Experience at CHANEL and papernest, in France and abroad.",
     pill_data:"<b>01</b> Data & AI", pill_pm:"<b>02</b> Project management",
@@ -407,28 +409,28 @@ const I18N = {
     badge:"ESME Sudria · Class of 2026",
     f1:"manual workload thanks to an automated monitoring tool", f2:"real-time data charts deployed to production",
     f3:"Virtual Try-On improvements implemented at CHANEL", f4:"scientific articles processed by my AI recommendation engine",
-    sides_title:"Two skill sets, one thread", sides_sub:"An engineer’s technical rigour, a project manager’s big picture.",
+    sides_title:"Two areas of expertise", sides_sub:"Data & AI on one side, project management on the other.",
     side1_t:"Data & Artificial Intelligence",
-    side1_p:"Data pipelines, SQL and BigQuery, Machine Learning models, LLM-based RAG systems: I build tools that turn data into decisions and products.",
+    side1_p:"Designing data and AI solutions that address business needs: data pipelines (SQL, BigQuery), Machine Learning models and LLM-based RAG systems.",
     side2_t:"Digital project management",
-    side2_p:"From requirements gathering to testing and international rollout: I bridge business teams, Product Owners and Tech & Data teams.",
+    side2_p:"Managing digital projects end to end, from requirements gathering to production release, in coordination with Product Owners, Tech & Data teams and international markets.",
     tag_stake:"Stakeholder coordination",
-    xp_title:"Experience", xp_sub:"Two demanding environments: a luxury Maison and a French Tech scale-up.",
+    xp_title:"Experience", xp_sub:"Luxury, French Tech and travel, in France, Spain and Indonesia.",
     chanel_div:"Watches & Fine Jewelry", chanel_when:"Jan – Jul 2026",
-    chanel_list:`<li>Managed the deployment and continuous improvement of digital services, <b>Online Appointment Booking, RSVP and Virtual Try-On</b>, across international markets, from business requirements to testing and release.</li>
-<li>Worked closely with the <b>Product Owner</b> and <b>Tech & Data</b> teams to enhance the in-store appointment management app, translating market feedback into functional requirements.</li>
-<li>Analysed user feedback and identified <b>8 Virtual Try-On improvement opportunities</b>, <b>3 of which were implemented</b>.</li>
-<li>Supported internal teams and markets through <b>UAT</b>, documentation, onboarding and functional support; tracked bugs and enhancements in <b>Azure DevOps</b>.</li>`,
+    chanel_list:`<li>Rolled out <b>Online Appointment Booking</b>, <b>RSVP</b> and <b>Virtual Try-On</b> across international markets, from business requirements to release.</li>
+<li>Enhanced the in-store appointment app with the <b>Product Owner</b> and <b>Tech & Data</b> teams.</li>
+<li>Proposed 8 Virtual Try-On improvements based on user feedback, 3 of which were implemented.</li>
+<li>User acceptance testing (<b>UAT</b>), documentation, training and market support; tracking in <b>Azure DevOps</b>.</li>`,
     chanel_q:"Bo stood out for her curiosity, her analytical skills and the way she committed herself to the topics entrusted to her.",
-    read_letter:"Read the recommendation letter (FR)",
+    read_letter:"Read the letter (PDF, in French)",
     pn_div:"French Tech 120 scale-up", pn_when:"Jun – Dec 2025", pn_where:"Barcelona",
-    pn_list:`<li>Designed and deployed an <b>automated electricity offer monitoring tool</b> (pricing, product changes), <b>cutting copywriters’ manual workload by 40%</b>.</li>
-<li>Deployed <b>14 live, data-driven charts</b> on the website despite CMS limitations, powered by datasets from the Data Analysts.</li>
-<li>Built custom HTML/CSS web components and an <b>AI search visibility tool</b>.</li>
-<li>Analysed website performance with <b>SQL, BigQuery</b> and Search Console, working with Data, Product and Tech teams across France, Spain and Italy.</li>`,
+    pn_list:`<li>Built an <b>automated electricity offer monitoring tool</b>: 40% less manual work for copywriters.</li>
+<li>Integrated <b>14 live data charts</b> into the website, despite CMS limitations.</li>
+<li>Developed HTML/CSS web components and an <b>AI search visibility tool</b>.</li>
+<li>Performance analysis with <b>SQL, BigQuery</b> and Search Console, alongside Data, Product and Tech teams in France, Spain and Italy.</li>`,
     pn_q:"Only a few weeks after joining, Bo became the team’s go-to person for technical topics, especially Data.",
     asia_when:"Jun – Aug 2024 · Bali", asia_t:"Digital Project Intern",
-    asia_p:"Created and launched voyageabali.com end to end: concept, site structure, UX, content strategy and go-live. Built partnerships with local hotels, restaurants and tourism businesses.",
+    asia_p:"Created and launched voyageabali.com, from concept to go-live. Built partnerships with local hotels, restaurants and tourism businesses.",
     proj_title:"Data & AI projects", proj_sub:"Projects carried from data collection all the way to the model and its insights.",
     p1_k:"Jan – Jun 2025 · ESME, supervised by Prof. Ala Bayoudh", p1_t:"Scientific article recommendation engine",
     p1_p:"End-to-end AI system over 50,000+ articles: cleaning, semantic and vector search, ranking and generation within a hybrid RAG architecture.",
@@ -444,7 +446,7 @@ const I18N = {
     ist_p:"Exchange semester, computing & data-driven systems · Lisbon · 2023 – 2024",
     lang_title:"Languages", lang_tags:'<span class="tag">French · native</span><span class="tag">English · C1</span><span class="tag">Spanish · A2</span>',
     int_title:"Interests", int_tags:'<span class="tag">Luxury & beauty</span><span class="tag">AI & emerging tech</span><span class="tag">Travel</span><span class="tag">Surf · Wake · Snowboard</span><span class="tag">Boxing</span>',
-    c_title:"Let’s work together", c_p:"I’m looking for a role in data & AI or digital project management, in Paris or abroad.",
+    c_title:"Let’s work together.", c_p:"Open to roles in data & AI or project management, in France or abroad.",
   }
 };
 
