@@ -124,7 +124,7 @@
   @media (max-width:920px){.projects{grid-template-columns:1fr}}
 
   /* Skills */
-  .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
   .sk{padding:24px}
   .sk h4{margin:0 0 14px;font-size:14px;font-weight:600}
   @media (max-width:920px){.skills{grid-template-columns:1fr 1fr}}
@@ -210,7 +210,7 @@
       <div class="card side reveal">
                 <h3 class="serif" data-i18n="side1_t"></h3>
         <p data-i18n="side1_p"></p>
-        <div class="tags"><span class="tag">Python</span><span class="tag">SQL · BigQuery</span><span class="tag">RAG · LLMs</span><span class="tag">FAISS</span><span class="tag">Machine Learning</span><span class="tag">Power BI</span></div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">RAG · LLMs</span><span class="tag">Claude Code</span><span class="tag">Next.js · FastAPI</span><span class="tag">SQL · BigQuery</span><span class="tag">Machine Learning</span></div>
       </div>
       <div class="card side reveal">
                 <h3 class="serif" data-i18n="side2_t"></h3>
@@ -308,17 +308,17 @@
         <div class="tags"><span class="tag">Web scraping</span><span class="tag">Random Forest</span><span class="tag">XGBoost</span></div>
       </div>
       <div class="card proj reveal">
-        <div class="k" data-i18n="p3_k"></div>
-        <h3 class="serif">spill the tea</h3>
-        <p data-i18n="p3_p"></p>
-        <div class="tags"><span class="tag" data-i18n="p3_tag"></span><span class="tag">Python</span><span class="status" data-i18n="p3_status" style="margin-left:auto;align-self:center"></span></div>
-      </div>
-      <div class="card proj reveal">
         <div class="k" data-i18n="p4_k"></div>
         <h3 class="serif">Dream AI</h3>
         <p data-i18n="p4_p"></p>
-        <div class="tags"><span class="tag">Next.js / React</span><span class="tag">FastAPI</span><span class="tag">Gemini API</span><span class="status" data-i18n="p3_status" style="margin-left:auto;align-self:center"></span></div>
+        <div class="tags"><span class="tag">Claude Code</span><span class="tag">Next.js</span><span class="tag">FastAPI</span><span class="tag">LLM</span><span class="status" data-i18n="st_wip" style="margin-left:auto;align-self:center"></span></div>
         <a class="link" href="https://dream-ai-six.vercel.app" target="_blank" rel="noopener" data-i18n="p4_link" style="margin-top:16px;align-self:flex-start"></a>
+      </div>
+      <div class="card proj reveal">
+        <div class="k" data-i18n="p5_k"></div>
+        <h3 class="serif" data-i18n="p5_t"></h3>
+        <p data-i18n="p5_p"></p>
+        <div class="tags"><span class="tag">n8n</span><span class="tag">Docker</span><span class="tag">API REST</span><span class="tag">JavaScript</span></div>
       </div>
     </div>
   </section>
@@ -327,8 +327,10 @@
   <section id="competences">
     <div class="s-head reveal"><h2 class="serif" data-i18n="sk_title"></h2></div>
     <div class="skills">
+      <div class="card sk reveal"><h4 data-i18n="sk_gen"></h4><div class="tags"><span class="tag">Claude Code</span><span class="tag" data-i18n="sk_agent"></span><span class="tag" data-i18n="sk_llmapi"></span><span class="tag" data-i18n="sk_struct"></span><span class="tag" data-i18n="sk_review"></span></div></div>
+      <div class="card sk reveal"><h4 data-i18n="sk_web"></h4><div class="tags"><span class="tag">Next.js / React</span><span class="tag">TypeScript</span><span class="tag">FastAPI</span><span class="tag">JavaScript</span><span class="tag">HTML / CSS</span><span class="tag">Git / GitHub</span></div></div>
       <div class="card sk reveal"><h4 data-i18n="sk1"></h4><div class="tags"><span class="tag">Python</span><span class="tag">Machine Learning</span><span class="tag" data-i18n="sk_pred"></span><span class="tag">RAG</span><span class="tag">LLMs</span><span class="tag">FAISS</span><span class="tag">Embeddings</span><span class="tag">NLP</span></div></div>
-      <div class="card sk reveal"><h4>Data Engineering</h4><div class="tags"><span class="tag">SQL</span><span class="tag">BigQuery</span><span class="tag">ETL / ELT</span><span class="tag" data-i18n="sk_pipe"></span><span class="tag" data-i18n="sk_model"></span><span class="tag" data-i18n="sk_quality"></span></div></div>
+      <div class="card sk reveal"><h4>Data Engineering</h4><div class="tags"><span class="tag">SQL</span><span class="tag">BigQuery</span><span class="tag">ETL / ELT</span><span class="tag" data-i18n="sk_pipe"></span><span class="tag" data-i18n="sk_model"></span><span class="tag" data-i18n="sk_quality"></span><span class="tag">n8n</span><span class="tag">Docker</span></div></div>
       <div class="card sk reveal"><h4>Business Intelligence</h4><div class="tags"><span class="tag">Power BI</span><span class="tag">Tableau</span><span class="tag" data-i18n="sk_excel"></span><span class="tag">Dashboards</span><span class="tag" data-i18n="sk_kpi"></span><span class="tag" data-i18n="sk_report"></span></div></div>
       <div class="card sk reveal"><h4 data-i18n="sk4"></h4><div class="tags"><span class="tag" data-i18n="sk_req"></span><span class="tag">User stories</span><span class="tag">Backlog</span><span class="tag">UAT</span><span class="tag">Agile / Scrum</span><span class="tag">Azure DevOps</span></div></div>
     </div>
@@ -366,8 +368,8 @@ const I18N = {
     f1:"de charge manuelle grâce à un outil de veille automatisé", f2:"graphiques data en temps réel déployés en production",
     f3:"améliorations du Virtual Try-On mises en œuvre chez CHANEL", f4:"articles scientifiques traités par mon moteur de recommandation IA",
     sides_title:"Deux expertises", sides_sub:"Data & IA d’un côté, gestion de projet de l’autre.",
-    side1_t:"Data & Intelligence Artificielle",
-    side1_p:"Conception de solutions data et IA au service des enjeux métier : pipelines de données (SQL, BigQuery), modèles de Machine Learning et systèmes RAG à base de LLMs.",
+    side1_t:"Data, IA & développement",
+    side1_p:"Conception et développement de solutions data et IA au service des enjeux métier : systèmes RAG à base de LLMs, applications web full stack et pipelines de données, en développement agentique avec Claude Code.",
     side2_t:"Gestion de projet digital",
     side2_p:"Pilotage de projets digitaux de bout en bout, du recueil des besoins à la mise en production, en coordination avec les Product Owners, les équipes Tech & Data et les marchés internationaux.",
     tag_stake:"Coordination des parties prenantes",
@@ -381,21 +383,22 @@ const I18N = {
     read_letter:"Lire la lettre (PDF)",
     pn_div:"Scale-up French Tech 120", pn_when:"Juin – Déc. 2025", pn_where:"Barcelone",
     pn_list:`<li>Création d’un <b>outil automatisé de veille des offres d’électricité</b> : 40 % de travail manuel en moins pour les rédacteurs.</li>
-<li>Intégration de <b>14 graphiques data en temps réel</b> sur le site, malgré les limites du CMS.</li>
-<li>Développement de composants web HTML/CSS et d’un <b>outil de visibilité dans les moteurs de recherche IA</b>.</li>
-<li>Analyse de performance avec <b>SQL, BigQuery</b> et Search Console, avec les équipes Data, Product et Tech de France, d’Espagne et d’Italie.</li>`,
+<li>Déploiement de <b>14 datavisualisations et outils en temps réel</b> via un pipeline automatisé (Google Sheets, Apps Script, JSON, GitHub Pages, Chart.js), dont un <b>outil de résumé d’articles par IA</b>.</li>
+<li>Exemples en ligne : <a class="link" href="https://feppn.github.io/graph_prix_spot/" target="_blank" rel="noopener">prix spot vs ARENH</a>, <a class="link" href="https://feppn.github.io/graph_production_nucl-aire/" target="_blank" rel="noopener">production nucléaire</a>, <a class="link" href="https://feppn.github.io/Coupures_enedis/" target="_blank" rel="noopener">coupures d’électricité</a>, <a class="link" href="https://feppn.github.io/calculatrice-prix-kwh-m2/" target="_blank" rel="noopener">calculatrice kWh/m²</a>, <a class="link" href="https://feppn.github.io/resumer_articles_ia/" target="_blank" rel="noopener">résumé d’articles par IA</a>.</li>
+<li>Développement de composants web et d’un <b>outil de visibilité dans les moteurs de recherche IA</b>.</li>
+<li>Traitement de données avec <b>SQL et BigQuery</b>, avec les équipes Data, Product et Tech de France, d’Espagne et d’Italie.</li>`,
     pn_q:"Quelques semaines seulement après son arrivée, Bo est devenue la référente de l’équipe sur les sujets techniques, notamment liés à la Data.",
     asia_when:"Juin – Août 2024 · Bali", asia_t:"Digital Project Intern",
     asia_p:"Création et lancement du site voyageabali.com, du concept à la mise en ligne. Partenariats avec des hôtels, restaurants et acteurs du tourisme locaux.",
     proj_title:"Projets Data & IA", proj_sub:"Des projets menés de la collecte des données jusqu’au modèle et à sa restitution.",
     p1_k:"Jan – Juin 2025 · ESME, dir. Pr Ala Bayoudh", p1_t:"Moteur de recommandation d’articles scientifiques",
-    p1_p:"Système IA de bout en bout sur plus de 50 000 articles : nettoyage, recherche sémantique et vectorielle, classement et génération dans une architecture RAG hybride.",
+    p1_p:"Conception et développement d’un système RAG hybride qui comprend une question en langage naturel et recommande les publications les plus pertinentes parmi plus de 50 000 articles.",
     p2_k:"Fév – Juin 2024 · ESME", p2_t:"Prédiction de médailles, JO Paris 2024",
     p2_p:"Modèle de Machine Learning estimant le potentiel de médaille des judokas français, à partir de données collectées par web scraping, puis comparaison de modèles supervisés.",
-    p3_k:"Projet personnel · 2026", p3_p:"Application web qui analyse un export de données personnelles pour en tirer des indicateurs et des tendances, avec une pondération dans le temps.",
-    p3_tag:"Application web", p3_status:"● En cours",
-    p4_k:"Projet personnel · 2026", p4_p:"Application web d’analyse de rêves : on raconte son rêve, une IA en explique les symboles et les émotions, et un journal garde l’historique. Front Next.js, API Python, développée avec Claude Code.", p4_link:"Voir le site →",
-    sk_title:"Compétences", sk1:"IA & Machine Learning", sk4:"Produit & delivery",
+    st_wip:"● En cours",
+    p5_k:"Projet personnel · 2026", p5_t:"Agent de veille automatisé", p5_p:"Pipeline n8n auto-hébergé qui collecte chaque jour des données sur plusieurs plateformes via API, puis les filtre, les priorise et les centralise. Approche transposable à toute veille métier.",
+    p4_k:"Projet personnel · 2026", p4_p:"Application web full stack qui analyse le récit d’un rêve à l’aide d’un LLM et en conserve l’historique. Conçue et développée de bout en bout en développement agentique avec Claude Code.", p4_link:"Voir le site →",
+    sk_title:"Compétences", sk_gen:"IA générative & agentique", sk_agent:"Développement agentique", sk_llmapi:"Intégration de LLM par API", sk_struct:"Sorties structurées", sk_review:"Revue du code généré", sk_web:"Développement web", sk1:"IA & Machine Learning", sk4:"Produit & delivery",
     sk_pred:"Modélisation prédictive", sk_pipe:"Pipelines de données", sk_model:"Modélisation de données", sk_quality:"Qualité des données",
     sk_excel:"Excel avancé", sk_kpi:"Analyse de KPIs", sk_report:"Reporting automatisé", sk_req:"Recueil des besoins",
     edu_title:"Formation",
@@ -418,8 +421,8 @@ const I18N = {
     f1:"manual workload thanks to an automated monitoring tool", f2:"real-time data charts deployed to production",
     f3:"Virtual Try-On improvements implemented at CHANEL", f4:"scientific articles processed by my AI recommendation engine",
     sides_title:"Two areas of expertise", sides_sub:"Data & AI on one side, project management on the other.",
-    side1_t:"Data & Artificial Intelligence",
-    side1_p:"Designing data and AI solutions that address business needs: data pipelines (SQL, BigQuery), Machine Learning models and LLM-based RAG systems.",
+    side1_t:"Data, AI & development",
+    side1_p:"Designing and building data and AI solutions that address business needs: LLM-based RAG systems, full-stack web apps and data pipelines, through agentic development with Claude Code.",
     side2_t:"Digital project management",
     side2_p:"Managing digital projects end to end, from requirements gathering to production release, in coordination with Product Owners, Tech & Data teams and international markets.",
     tag_stake:"Stakeholder coordination",
@@ -433,21 +436,22 @@ const I18N = {
     read_letter:"Read the letter (PDF, in French)",
     pn_div:"French Tech 120 scale-up", pn_when:"Jun – Dec 2025", pn_where:"Barcelona",
     pn_list:`<li>Built an <b>automated electricity offer monitoring tool</b>: 40% less manual work for copywriters.</li>
-<li>Integrated <b>14 live data charts</b> into the website, despite CMS limitations.</li>
-<li>Developed HTML/CSS web components and an <b>AI search visibility tool</b>.</li>
-<li>Performance analysis with <b>SQL, BigQuery</b> and Search Console, alongside Data, Product and Tech teams in France, Spain and Italy.</li>`,
+<li>Shipped <b>14 live data visualisations and tools</b> through an automated pipeline (Google Sheets, Apps Script, JSON, GitHub Pages, Chart.js), including an <b>AI article summary tool</b>.</li>
+<li>Live examples: <a class="link" href="https://feppn.github.io/graph_prix_spot/" target="_blank" rel="noopener">spot price vs ARENH</a>, <a class="link" href="https://feppn.github.io/graph_production_nucl-aire/" target="_blank" rel="noopener">nuclear output</a>, <a class="link" href="https://feppn.github.io/Coupures_enedis/" target="_blank" rel="noopener">power outages</a>, <a class="link" href="https://feppn.github.io/calculatrice-prix-kwh-m2/" target="_blank" rel="noopener">kWh/m² calculator</a>, <a class="link" href="https://feppn.github.io/resumer_articles_ia/" target="_blank" rel="noopener">AI article summary</a>.</li>
+<li>Developed web components and an <b>AI search visibility tool</b>.</li>
+<li>Data processing with <b>SQL and BigQuery</b>, alongside Data, Product and Tech teams in France, Spain and Italy.</li>`,
     pn_q:"Only a few weeks after joining, Bo became the team’s go-to person for technical topics, especially Data.",
     asia_when:"Jun – Aug 2024 · Bali", asia_t:"Digital Project Intern",
     asia_p:"Created and launched voyageabali.com, from concept to go-live. Built partnerships with local hotels, restaurants and tourism businesses.",
     proj_title:"Data & AI projects", proj_sub:"Projects carried from data collection all the way to the model and its insights.",
     p1_k:"Jan – Jun 2025 · ESME, supervised by Prof. Ala Bayoudh", p1_t:"Scientific article recommendation engine",
-    p1_p:"End-to-end AI system over 50,000+ articles: cleaning, semantic and vector search, ranking and generation within a hybrid RAG architecture.",
+    p1_p:"Designed and built a hybrid RAG system that understands natural-language questions and recommends the most relevant papers among 50,000+ articles.",
     p2_k:"Feb – Jun 2024 · ESME", p2_t:"Medal prediction, Paris 2024 Olympics",
     p2_p:"Machine Learning model estimating the medal potential of French judo athletes, built on web-scraped data, with a comparison of supervised models.",
-    p3_k:"Personal project · 2026", p3_p:"Web app that analyzes a personal data export to surface indicators and trends, with time weighting.",
-    p3_tag:"Web app", p3_status:"● In progress",
-    p4_k:"Personal project · 2026", p4_p:"Dream analysis web app: describe your dream, an AI explains its symbols and emotions, and a journal keeps your history. Next.js front end, Python API, built with Claude Code.", p4_link:"View the site →",
-    sk_title:"Skills", sk1:"AI & Machine Learning", sk4:"Product & delivery",
+    st_wip:"● In progress",
+    p5_k:"Personal project · 2026", p5_t:"Automated monitoring agent", p5_p:"Self-hosted n8n pipeline that collects data from several platforms every day via APIs, then filters, prioritises and centralises it. Reusable for any business monitoring.",
+    p4_k:"Personal project · 2026", p4_p:"Full-stack web app that analyses a dream narrative with an LLM and keeps its history. Designed and built end to end through agentic development with Claude Code.", p4_link:"View the site →",
+    sk_title:"Skills", sk_gen:"Generative & agentic AI", sk_agent:"Agentic development", sk_llmapi:"LLM API integration", sk_struct:"Structured outputs", sk_review:"AI code review", sk_web:"Web development", sk1:"AI & Machine Learning", sk4:"Product & delivery",
     sk_pred:"Predictive modelling", sk_pipe:"Data pipelines", sk_model:"Data modelling", sk_quality:"Data quality",
     sk_excel:"Advanced Excel", sk_kpi:"KPI analysis", sk_report:"Automated reporting", sk_req:"Requirements gathering",
     edu_title:"Education",
