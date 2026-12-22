@@ -489,5 +489,7 @@ addEventListener('scroll', ()=> bar.classList.toggle('scrolled', scrollY > 8), {
 const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }), {threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="./objets3d.js"></script>
 </body>
 </html>
